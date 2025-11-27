@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Profile</title>
+    <link rel="stylesheet" href="{% static 'css/client_profile.css' %}">
+</head>
+<body>
+    {% include 'shared/header.html' %}
+    <div class="container">
+        <h1>Client Profile</h1>
+        <div class="client-settings">
+            <h2>Settings</h2>
+            <form method="POST" action="{% url 'client_profile_update' client.id %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" value="{{ client.name }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" value="{{ client.email }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" value="{{ client.phone }}">
+                </div>
+                <button type="submit">Update Profile</button>
+            </form>
+        </div>
+        <div class="user-management">
+            <h2>User Management</h2>
+            <ul>
+                {% for user in client.users.all %}
+                    <li>{{ user.username }} - <a href="{% url 'user_detail' user.id %}">View Details</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% include 'shared/footer.html' %}
+</body>
+</html>

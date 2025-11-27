@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client and User Details</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        {% include 'header.html' %}
+    </header>
+    <main>
+        <nav>
+            <a href="{% url 'api_section' %}">API Section</a> &gt;
+            <span>Client and User Details</span>
+        </nav>
+        <div class="container">
+            <h1>Client and User Details</h1>
+            <form id="client-details-form" method="post">
+                {% csrf_token %}
+                <label for="client_id">Client ID:</label>
+                <input type="text" id="client_id" name="client_id" required>
+                <div id="client_name_display"></div>
+                <button type="submit">Submit Client Details</button>
+            </form>
+            <form id="user-details-form" method="post">
+                {% csrf_token %}
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <label for="require_activation">Require Activation:</label>
+                <input type="checkbox" id="require_activation" name="require_activation">
+                <button type="submit">Submit User Details</button>
+            </form>
+            <div id="results"></div>
+        </div>
+    </main>
+    <footer>
+        {% include 'footer.html' %}
+    </footer>
+</body>
+</html>

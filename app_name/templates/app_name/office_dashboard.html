@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation Dashboard</title>
+    <link rel="stylesheet" href="{% static 'app_name/styles/dashboard.css' %}">
+</head>
+<body>
+    {% include 'app_name/header.html' %}
+    
+    <div class="main-container">
+        <nav class="breadcrumbs">
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <section class="content">
+            <h1>Organisation Dashboard</h1>
+            <h2>Active Jobs</h2>
+            <div class="validation-message" id="validation-message"></div>
+
+            <div class="filter-section">
+                <label for="budget-filter">Filter by Budget:</label>
+                <input type="number" id="budget-filter" placeholder="Enter budget">
+                <label for="over-budget">
+                    <input type="checkbox" id="over-budget"> Over Budget
+                </label>
+                <label for="sort-dropdown">Sort by:</label>
+                <select id="sort-dropdown">
+                    <option value="date">Date</option>
+                    <option value="budget">Budget</option>
+                    <option value="status">Status</option>
+                </select>
+            </div>
+
+            <div class="job-count" id="job-count">Currently visible jobs: <span id="visible-job-count">0</span></div>
+
+            <ul id="job-list" class="job-list"></ul>
+
+            <div class="navigation-buttons">
+                <button id="prev-month">Previous Month</button>
+                <button id="next-month">Next Month</button>
+            </div>
+        </section>
+    </div>
+
+    {% include 'app_name/footer.html' %}
+    
+    <script src="{% static 'app_name/scripts/dashboard.js' %}"></script>
+</body>
+</html>

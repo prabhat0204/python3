@@ -1,0 +1,33 @@
+{{!-- User Selection List Template --}}
+<div id="user-selection">
+    <h2>Select Users</h2>
+    <div id="loading" class="loading-state" style="display: none;">
+        <p>Loading users...</p>
+    </div>
+    <div id="error" class="error-state" style="display: none;">
+        <p>There was an error loading users. Please try again.</p>
+    </div>
+    <ul id="user-list">
+        {{#each users}}
+            <li>
+                <label>
+                    <input type="checkbox" value="{{this.id}}" class="user-checkbox" />
+                    {{this.name}}
+                </label>
+            </li>
+        {{/each}}
+    </ul>
+    <button id="submit-selection">Submit Selection</button>
+</div>
+
+{{!-- Selected Users Template --}}
+<div id="selected-users">
+    <h2>Selected Users</h2>
+    <ul id="selected-user-list">
+        {{#each selectedUsers}}
+            <li>
+                {{this.name}} <button class="remove-user" data-id="{{this.id}}">Remove</button>
+            </li>
+        {{/each}}
+    </ul>
+</div>

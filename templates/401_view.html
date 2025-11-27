@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <section class="content">
+        <div class="row">
+            <div class="small-10 large-6 large-centered columns">
+                <section class="error_panel">
+                    <h1 class="error_panel__heading">401</h1>
+                    <p class="error_panel__copy">Unauthorized access. Please check your credentials.</p>
+                    <p class="error_panel__copy">If you believe this is an error, please contact support.</p>
+                    <div class="validation">
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit">Submit</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

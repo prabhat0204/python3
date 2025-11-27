@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'shared/header.html' %}
+    <section class="row">
+        <div class="col-md-10 mx-auto">
+            <h1 style="font-size: 14px; font-weight: normal; margin: 5em 0 1em 0; letter-spacing: 0.5em; color: #888; font-family: Avenir, 'Helvetica Neue', Helvetica, Arial, Verdana;">
+                WELCOME TO
+            </h1>
+            <img src="{% static 'path/to/logo.svg' %}" alt="Logo">
+            <div style="background-color: white; padding: 20px; border-radius: 5px;">
+                <h2 style="font-family: Avenir, 'Helvetica Neue', Helvetica, Arial, Verdana; font-weight: normal; line-height: 1.25em; font-size: 30px; color: #888;">
+                    Dynamic Content Generation
+                </h2>
+                <p>Here are some instructions for using the application:</p>
+                <pre>
+1. Ensure you have the necessary dependencies installed.
+2. Run the server using the command: python manage.py runserver
+3. Access the application at: http://localhost:8000
+                </pre>
+                <p>For more information, refer to the documentation located at:</p>
+                <pre>
+/docs/installation_guide.md
+/docs/user_manual.md
+                </pre>
+            </div>
+        </div>
+    </section>
+    {% include 'shared/footer.html' %}
+{% endblock %}

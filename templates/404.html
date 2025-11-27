@@ -1,0 +1,17 @@
+{% include 'header.html' %}
+<div class="container">
+    <section class="content">
+        <div class="row">
+            <div class="small-10 large-6 large-centered columns">
+                <section class="error_panel">
+                    <h1 class="error_panel__heading">404</h1>
+                    <p class="error_panel__copy">Sorry, the page you are looking for does not exist.</p>
+                    <h3 class="error_panel__subheading text-center">Please check the URL or return to the homepage.</h3>
+                    <div class="validation-messages"></div>
+                    {% include 'contact/contact_form_view.html' with default_comment="We would love to hear from you!" %}
+                </section>
+            </div>
+        </div>
+    </section>
+</div>
+{% include 'footer.html' %}
