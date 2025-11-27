@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        {% include 'header.html' %}
+    </header>
+    
+    <main>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">TOGGLiT</a></li>
+                <li><a href="{{ url_for('reconcile_time_entries') }}">Reconcile Time Entries</a></li>
+            </ul>
+        </nav>
+
+        <h1>TOGGLiT</h1>
+
+        {% if session.user %}
+            <p>Welcome, {{ session.user.name }}!</p>
+        {% else %}
+            <p>Please log in to enter your time.</p>
+        {% endif %}
+
+        <div id="time-entry-form">
+            <form id="entryForm">
+                <label for="workday">Select Workday:</label>
+                <select id="workday" name="workday" required>
+                    <!-- Options will be populated dynamically -->
+                </select>
+
+                <label for="hours">Hours:</label>
+                <input type="number" id="hours" name="hours" required>
+
+                <button type="submit">Submit</button>
+            </form>
+            <div id="loading" style="display:none;">Loading...</div>
+            <div id="status-message"></div>
+        </div>
+
+        <div id="no-workdays-message" style="display:none;">
+            <p>No workdays available for entry.</p>
+        </div>
+    </main>
+
+    <footer>
+        {% include 'footer.html' %}
+    </footer>
+
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('entryForm');
+            const loadingIndicator = document.getElementById('loading');
+            const statusMessage = document.getElementById('status-message');
+            const noWorkdaysMessage = document.getElementById('no-workdays-message');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                loadingIndicator.style.display = 'block';
+                statusMessage.textContent = '';
+
+                const formData = new FormData(form);
+                fetch('/submit_time_entry', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    loadingIndicator.style.display = 'none';
+                    if (data.success) {
+                        statusMessage.textContent = 'Time entry submitted successfully!';
+                    } else {
+                        statusMessage.textContent = 'Error: ' + data.message;
+                    }
+                })
+                .catch(error => {
+                    loadingIndicator.style.display = 'none';
+                    statusMessage.textContent = 'Error: ' + error.message;
+                });
+            });
+
+            // Check for workdays and display message if none
+            fetch('/get_workdays')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.workdays.length === 0) {
+                        noWorkdaysMessage.style.display = 'block';
+                    } else {
+                        const workdaySelect = document.getElementById('workday');
+                        data.workdays.forEach(workday => {
+                            const option = document.createElement('option');
+                            option.value = workday.id;
+                            option.textContent = workday.date;
+                            workdaySelect.appendChild(option);
+                        });
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

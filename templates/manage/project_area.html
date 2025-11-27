@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Project Areas</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Project Areas</h1>
+        <button id="addProjectAreaBtn">Add Project Area</button>
+        <div id="projectAreaList"></div>
+    </div>
+
+    <div id="projectAreaModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add Project Area</h2>
+            <form id="projectAreaForm">
+                <input type="hidden" id="projectAreaId" name="id">
+                <div>
+                    <label for="name">Name <span class="tooltip" title="Enter the name of the project area">?</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div>
+                    <label for="description">Description <span class="tooltip" title="Enter a brief description">?</span></label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+                <button type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            function fetchProjectAreas() {
+                $.ajax({
+                    url: '/manage/get_project_areas',
+                    method: 'GET',
+                    success: function(data) {
+                        $('#projectAreaList').html(data);
+                    },
+                    error: function() {
+                        alert('Error fetching project areas.');
+                    }
+                });
+            }
+
+            $('#addProjectAreaBtn').click(function() {
+                $('#projectAreaId').val('');
+                $('#name').val('');
+                $('#description').val('');
+                $('#modalTitle').text('Add Project Area');
+                $('#projectAreaModal').show();
+            });
+
+            $('#projectAreaForm').submit(function(event) {
+                event.preventDefault();
+                const id = $('#projectAreaId').val();
+                const url = id ? '/manage/edit_project_area' : '/manage/add_project_area';
+                $.ajax({
+                    url: url,
+                    method: 'POST',
+                    data: $(this).serialize(),
+                    success: function() {
+                        $('#projectAreaModal').hide();
+                        fetchProjectAreas();
+                    },
+                    error: function() {
+                        alert('Error saving project area.');
+                    }
+                });
+            });
+
+            $(document).on('click', '.editBtn', function() {
+                const projectArea = $(this).data('projectArea');
+                $('#projectAreaId').val(projectArea.id);
+                $('#name').val(projectArea.name);
+                $('#description').val(projectArea.description);
+                $('#modalTitle').text('Edit Project Area');
+                $('#projectAreaModal').show();
+            });
+
+            $('.close').click(function() {
+                $('#projectAreaModal').hide();
+            });
+
+            fetchProjectAreas();
+        });
+    </script>
+</body>
+</html>

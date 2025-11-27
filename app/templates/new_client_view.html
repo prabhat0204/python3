@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Client</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="breadcrumbs">
+            <a href="/api/">API</a> &gt; <span>New client</span>
+        </aside>
+        <h1>Create New Client</h1>
+        <form id="newClientForm">
+            <div class="form-group">
+                <label for="client_name">Client Name</label>
+                <input type="text" class="form-control" id="client_name" required>
+            </div>
+            <div class="form-group">
+                <label for="contact_details">Contact Details</label>
+                <input type="text" class="form-control" id="contact_details" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <div id="results">
+            <h2>Results</h2>
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('newClientForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const clientName = document.getElementById('client_name').value;
+            const contactDetails = document.getElementById('contact_details').value;
+
+            fetch('/api/new_client/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ client_name: clientName, contact_details: contactDetails }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                const feedbackDiv = document.getElementById('feedback');
+                if (data.success) {
+                    feedbackDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                } else {
+                    feedbackDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                }
+            })
+            .catch((error) => {
+                const feedbackDiv = document.getElementById('feedback');
+                feedbackDiv.innerHTML = `<div class="alert alert-danger">An error occurred: ${error.message}</div>`;
+            });
+        });
+    </script>
+</body>
+</html>

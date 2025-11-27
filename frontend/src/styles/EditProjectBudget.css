@@ -1,0 +1,67 @@
+.EditProjectBudget {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.EditProjectBudget h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.EditProjectBudget label {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.EditProjectBudget input[type="text"],
+.EditProjectBudget input[type="number"],
+.EditProjectBudget select {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.EditProjectBudget button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.EditProjectBudget button:hover {
+    background-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+    .EditProjectBudget {
+        padding: 15px;
+    }
+
+    .EditProjectBudget h2 {
+        font-size: 20px;
+    }
+
+    .EditProjectBudget input[type="text"],
+    .EditProjectBudget input[type="number"],
+    .EditProjectBudget select {
+        font-size: 14px;
+    }
+
+    .EditProjectBudget button {
+        font-size: 14px;
+    }
+}

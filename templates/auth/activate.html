@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Activation</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Account Activation</h1>
+        <p>Please set a secure password for your account.</p>
+        <form method="post" action="{% url 'activate' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                {% if form.password.errors %}
+                    <div class="error-message">{{ form.password.errors }}</div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label for="password_conf">Confirm Password:</label>
+                <input type="password" id="password_conf" name="password_conf" required>
+                {% if form.password_conf.errors %}
+                    <div class="error-message">{{ form.password_conf.errors }}</div>
+                {% endif %}
+            </div>
+            <button type="submit">Activate</button>
+        </form>
+        <p>Already have an account? <a href="{% url 'login' %}">Log in here</a>.</p>
+    </div>
+</body>
+</html>

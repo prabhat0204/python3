@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Area View</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        {% include 'shared/header.html' %}
+        <nav>
+            {% include 'shared/breadcrumbs.html' %}
+        </nav>
+    </header>
+
+    <main>
+        <h1>Project Area: {{ project.name }}</h1>
+        <h2>Job Number: {{ job.number }}</h2>
+
+        {% if user.is_authenticated %}
+            {% if user.is_admin %}
+                <div id="time-entries">
+                    <h3>Time Entries</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Hours</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in time_entries %}
+                                <tr>
+                                    <td>{{ entry.date }}</td>
+                                    <td>{{ entry.hours }}</td>
+                                    <td>{{ entry.description }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div id="pagination">
+                        <script>
+                            var totalEntries = {{ time_entries|length }};
+                            var entriesPerPage = 10;
+                            var totalPages = Math.ceil(totalEntries / entriesPerPage);
+                        </script>
+                    </div>
+                </div>
+            {% else %}
+                <div id="tasks">
+                    <h3>Your Tasks</h3>
+                    {% include 'shared/task_views.html' %}
+                </div>
+            {% endif %}
+        {% else %}
+            <p>Please log in to view project details.</p>
+        {% endif %}
+    </main>
+
+    <div id="update-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>Update Deferral Notes</h2>
+            <label for="deferral-notes">Notes:</label>
+            <textarea id="deferral-notes" rows="4" cols="50"></textarea>
+            <button onclick="confirmUpdate()">Confirm</button>
+        </div>
+    </div>
+
+    <script src="{% static 'js/scripts.js' %}"></script>
+</body>
+</html>

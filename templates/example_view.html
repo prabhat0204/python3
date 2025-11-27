@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example View</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body>
+    {% include 'shared/header_view.html' %}
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Example View</li>
+        </ol>
+    </nav>
+
+    <div class="container">
+        <h1>Data Overview</h1>
+        <div class="graph-placeholder">
+            <img src="{% static 'images/placeholder_graph.png' %}" alt="Graph Placeholder">
+        </div>
+
+        <div class="data-percentages">
+            <div class="circular-element" style="--percentage: 75%;">75%</div>
+            <div class="circular-element" style="--percentage: 50%;">50%</div>
+            <div class="circular-element" style="--percentage: 25%;">25%</div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'api_endpoint_1' %}" class="btn btn-primary">Action 1</a>
+            <a href="{% url 'api_endpoint_2' %}" class="btn btn-secondary">Action 2</a>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Task</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ task.name }}</td>
+                    <td>{{ task.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2">Total Tasks</td>
+                    <td>{{ tasks.count }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <h2>Add New Task</h2>
+        <form method="post" action="{% url 'add_task' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Add Task</button>
+        </form>
+
+        {% include 'shared/tasks_view.html' %}
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
